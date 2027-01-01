@@ -73,7 +73,7 @@ If another release is being tested at the time, merge `main` into that release b
 
 ### Syncing with upstream
 
-A sync is a normal change to `develop`, not a release branch. Merge `develop` into the sync branch as often as needed while working on it. Leave our version and build number alone; they are set on the release branch.
+We sync on a `chore` branch, `chore/merge-upstream-<version>`, created from `develop` and merged back into it. It is a normal change to `develop`, not a release branch. Merge `develop` into the chore branch as often as needed while working on it. Leave our version and build number alone; they are set on the release branch.
 
 The best time to merge a sync is just after cutting a release, so it gets the longest time in `develop` before it ships.
 
