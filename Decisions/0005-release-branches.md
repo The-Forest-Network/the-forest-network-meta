@@ -51,31 +51,7 @@ Feature B was merged after the release branch was cut, so it isn't in 1.2.0. Bui
 | `release/<version>` | One release being tested | `develop` | `main`, once live |
 | `hotfix/<version>` | An urgent fix to the live app | `main` | `main`, once live |
 
-### Making a release
-
-1. Create `release/<version>` from `develop`. Anything merged into `develop` after this goes into the next release.
-2. Set the version and build number on that branch. Open a PR into `main` and leave it open.
-3. Build from the release branch and upload it for testing (Google Play's internal test track or TestFlight).
-4. Tag the commit you built from as `<version>-<build>`, for example `1.2.0-6`. Push only that tag.
-5. Fix problems on the release branch. Raise the build number, upload and tag again. **Don't merge `develop` into it.**
-6. Release the build that was tested. Don't make a new one.
-7. Once it is live, merge the PR into `main` and publish a GitHub Release from that build's tag:
-   `gh release create 1.2.0-7 --verify-tag --title "1.2.0" --generate-notes --latest`
-8. Merge `main` into `develop`.
-
-If `develop` needs a fix before the release is live, merge the release branch into `develop` early. If a release is abandoned, close its PR and merge any fixes worth keeping into `develop`.
-
-### Making a hotfix
-
-Follow the same steps, but start `hotfix/<version>` from `main` and include only the urgent fix.
-
-If another release is being tested at the time, merge `main` into that release branch once the hotfix is live, or the next release brings the bug back. On Android, that release then needs a new upload with a build number above the hotfix's, because Android won't install a lower number over a higher one.
-
-### Syncing with upstream
-
-We sync on a `chore` branch, `chore/merge-upstream-<version>`, created from `develop` and merged back into it. It is a normal change to `develop`, not a release branch. Merge `develop` into the chore branch as often as needed while working on it. Leave our version and build number alone; they are set on the release branch.
-
-The best time to merge a sync is just after cutting a release, so it gets the longest time in `develop` before it ships.
+The steps for a release, a hotfix and an upstream sync are in the [release runbook](https://github.com/The-Forest-Network/the-forest-network-ops/blob/main/docs/runbooks/release-apps.md), in the private ops repo.
 
 ### Rules
 
@@ -96,4 +72,3 @@ The best time to merge a sync is just after cutting a release, so it gets the lo
 - There is always a record of which commit each uploaded build came from, and of which builds went live.
 - It adds a step that is easy to forget: if `main` isn't merged back into `develop`, a fix can go missing from the next release.
 - **Android:** 1.1.2 is the first release to work this way ([android#41](https://github.com/The-Forest-Network/the-forest-network-android/pull/41)). `main` is still at 1.0.0 until it goes live, so hotfixes can't start from `main` before then.
-- **iOS:** the [release checklist](https://github.com/The-Forest-Network/the-forest-network-ios/blob/develop/.github/ISSUE_TEMPLATE/release.md) still describes the old process, and needs updating before the next release. It already uses the same tag names.
